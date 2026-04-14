@@ -9,8 +9,8 @@
 #include "negamax.h"
 
 
-#define nom_moteur "nom_moteur" // à éditer
-#define nom_auteur "nom1 nom2" // à éditer
+#define nom_moteur "V8" // à éditer
+#define nom_auteur "NOYON TAALBI" // à éditer
 
 #define MAX_PROFONDEUR 64
 
