@@ -1,5 +1,8 @@
 # Projet IN104 (2026) - Programmation d’une IA pour le jeu d'échecs en C
 
+
+
+-Bonjour
 - Ce dépôt git sert de structure à partir de laquelle vous programmerez votre moteur d'échecs en C à l'aide des fiches 1 à 8.
 
 - Le répertoire ``src`` contient le code source de ce projet. C'est au sein des fichiers source (``.c``) que vous définirez certaines des variables du moteur déclarées dans les fichiers en-tête (``.h``) du répertoire ``include`` et que vous implémenterez les différentes fonctions déclarées dans ces fichiers en-tête.
