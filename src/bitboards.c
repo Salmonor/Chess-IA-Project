@@ -24,7 +24,7 @@ void print_bitboard(BB bb)
             if (get_bit(bb, case_courante))
                 printf("1 ");
             else
-                printf(". ");
+                printf("0 ");
         }
 
         printf("\n");
