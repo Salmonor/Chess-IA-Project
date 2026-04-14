@@ -10,8 +10,27 @@
 \*******************************************************************************/
 
 
-void print_bitboard(BB bb) {
-    // à implémenter ici
+
+void print_bitboard(BB bb)
+{
+    for (int i = 0; i < 8; i++)
+    {
+        printf("%d  ", 8 - i);
+
+        for (int j = 0; j < 8; j++)
+        {
+            int case_courante = i * 8 + j;
+
+            if (get_bit(bb, case_courante))
+                printf("1 ");
+            else
+                printf(". ");
+        }
+
+        printf("\n");
+    }
+
+    printf("\n   a b c d e f g h\n");
 }
 
 int nb_bits(BB bb) {
@@ -21,5 +40,12 @@ int nb_bits(BB bb) {
 
 int ls1b_index(BB bb) {
     // à implémenter
+    return 0;
+}
+
+int main()
+{
+    BB bb = 0ULL;
+    print_bitboard(bb);
     return 0;
 }
