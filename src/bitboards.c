@@ -1,5 +1,5 @@
 #include "../include/bitboards.h"
-
+#include "../include/echiquier.h"
 
 /*******************************************************************************\
  ===============================================================================
@@ -43,9 +43,10 @@ int ls1b_index(BB bb) {
     return 0;
 }
 
-int main()
-{
-    BB bb = 0ULL;
-    print_bitboard(bb);
-    return 0;
-}
+// int main()
+// {
+//     BB bb = 0ULL;
+//     set_bit(bb, e5);
+//     print_bitboard(bb);
+//     return 0;
+// }
