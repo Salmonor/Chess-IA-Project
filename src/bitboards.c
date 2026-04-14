@@ -11,7 +11,7 @@
 
 
 void print_bitboard(BB bb) {
-    // à implémenter
+    // à implémenter ici
 }
 
 int nb_bits(BB bb) {
