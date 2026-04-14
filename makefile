@@ -13,8 +13,8 @@ SRCS = $(wildcard $(SRC)/*.c)
 OBJS_LINUX = $(patsubst $(SRC)/%.c, $(OBJ_LINUX)/%.o, $(SRCS))
 OBJS_WINDOWS = $(patsubst $(SRC)/%.c, $(OBJ_WINDOWS)/%.o, $(SRCS))
 
-TARGET_LINUX = $(BIN)/nom1_nom2_linux # à éditer
-TARGET_WINDOWS = $(BIN)/nom1_nom2_windows.exe # à éditer
+TARGET_LINUX = $(BIN)/NOYON_TAALBI_linux # à éditer
+TARGET_WINDOWS = $(BIN)/NOYON_TAALBI_windows.exe # à éditer
 
 .PHONY: all linux windows clean
 
