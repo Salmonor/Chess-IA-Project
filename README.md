@@ -13,7 +13,7 @@
 
 - Préalablement à la compilation, il vous faudra créer à la racine du projet les répertoires ``bin/`` et ``obj/``, puis dans le répertoire ``obj/``, les répertoires ``windows/`` et ``linux/``.
 
-- Pour compiler, à la racine du projet, exécuter : ``make DEBUG=1 && bin/nom1_nom2_linux`` (le flag DEBUG pourra être omis lors des phases de test afin d'améliorer les performances du moteur d'échecs).
+- Pour compiler, à la racine du projet, exécuter : ``make DEBUG=1 && bin/NOYON_TAALBI_linux`` (le flag DEBUG pourra être omis lors des phases de test afin d'améliorer les performances du moteur d'échecs).
 
 ## Pré-requis pour la compilation
 
