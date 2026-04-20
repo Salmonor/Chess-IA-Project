@@ -11,12 +11,18 @@
 
 
 int main() {
+printf("\n");
+// Test de bitboard
+    // BB bb = 0ULL;
+    // set_bit(bb, e5);
+    // print_bitboard(bb);
+    
+//Test de echiquier
+    // parse_fen(position_de_depart);
+    // print_echiquier();
+    parse_fen(position_kiwipete);
+    print_echiquier();
 
-    printf("\n");
-    BB bb = 0ULL;
-    set_bit(bb, e5);
-    print_bitboard(bb);
-
-    printf("\n");
+printf("\n");
 
 }

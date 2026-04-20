@@ -14,7 +14,7 @@ int eval();
 #define echiquier_vide "8/8/8/8/8/8/8/8 b - -"
 #define position_de_depart "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
 #define position_kiwipete "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1"
-
+#define position_testThomas "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1"
 
 /*******************************************************************************\
  ===============================================================================
@@ -229,8 +229,13 @@ void print_echiquier();
  ===============================================================================
 \*******************************************************************************/
 
-
+/**
+ * @brief Initialise l’échiquier à partir d’une chaîne FEN.
+ *
+ * @param fen Chaîne décrivant la position au format FEN.
+ */
 void parse_fen(char *fen);
+
 
 
 #endif

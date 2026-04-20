@@ -101,13 +101,61 @@ int piece_char[] = {
 
 
 int presence_sq(int square) {
-    // à implémenter
-    return 0;
+
+    for (int piece = 0; piece < 12; piece++) {
+        if (echiquier[piece] & (1ULL << square))
+            return piece;
+    }
+
+    return -1;
 }
                 
 
 void print_echiquier() {
-    // à implémenter
+
+    printf("\n");
+
+    for (int rank = 0; rank < 8; rank++) {
+
+        printf(" %d  ", 8 - rank);
+
+        for (int file = 0; file < 8; file++) {
+
+            int square = rank * 8 + file;
+            int piece = presence_sq(square);
+
+            if (piece != -1)
+                printf("%s ", pieces_unicode[piece]);
+            else
+                printf(". ");
+        }
+
+        printf("\n");
+    }
+
+    printf("\n    a b c d e f g h\n\n");
+
+    // infos supplémentaires
+    printf("%-12s : %s\n", "Trait aux", trait == blancs ? "blancs" : "noirs");
+
+    if (enpassant != no_sq)
+        printf("%-12s : %s\n", "En passant", enpassant != no_sq ? square_to_coordonnees[enpassant] : "-");
+    else
+        printf("%-12s : %s\n", "En passant", "-");
+
+
+
+    printf("%-12s : ", "Roque");
+    if (roque & petit_roque_blanc) printf("K");
+    if (roque & grand_roque_blanc) printf("Q");
+    if (roque & petit_roque_noir)  printf("k");
+    if (roque & grand_roque_noir)  printf("q");
+    if (roque == 0) printf("-");
+    printf("\n");
+
+    
+
+    printf("\n");
 }
 
 
@@ -122,5 +170,78 @@ void print_echiquier() {
 
 
 void parse_fen(char *fen) {
-    // à implémenter
+
+    // reset
+    memset(echiquier, 0ULL, sizeof(echiquier));
+    memset(occupations, 0ULL, sizeof(occupations));
+
+    trait = 0;
+    roque = 0;
+    enpassant = no_sq;
+
+    int square = 0;
+
+    // 1. parsing des pièces
+    while (*fen && *fen != ' ') {
+
+        if (*fen >= 'a' && *fen <= 'z' || *fen >= 'A' && *fen <= 'Z') {
+            int piece = char_piece[(int)*fen];
+            echiquier[piece] |= (1ULL << square);
+            square++;
+        }
+
+        else if (*fen >= '1' && *fen <= '8') {
+            square += *fen - '0';
+        }
+
+        else if (*fen == '/') {
+            // nouvelle rangée → rien à faire
+        }
+
+        fen++;
+    }
+
+    fen++; // skip espace
+
+    // 2. trait
+    trait = (*fen == 'w') ? blancs : noirs;
+
+    fen += 2; // skip "w " ou "b "
+
+    // 3. roque
+    if (*fen != '-') {
+        while (*fen != ' ') {
+            switch (*fen) {
+                case 'K': roque |= petit_roque_blanc; break;
+                case 'Q': roque |= grand_roque_blanc; break;
+                case 'k': roque |= petit_roque_noir; break;
+                case 'q': roque |= grand_roque_noir; break;
+            }
+            fen++;
+        }
+    } else {
+        fen++;
+    }
+
+    fen++; // skip espace
+
+    // 4. en passant
+    if (*fen != '-') {
+        int file = fen[0] - 'a';
+        int rank = fen[1] - '0';
+        enpassant = (8 - rank) * 8 + file;
+        fen += 2;
+    } else {
+        enpassant = no_sq;
+        fen++;
+    }
+
+    // 5. occupations
+    for (int piece = P; piece <= K; piece++)
+        occupations[blancs] |= echiquier[piece];
+
+    for (int piece = p; piece <= k; piece++)
+        occupations[noirs] |= echiquier[piece];
+
+    occupations[mixte] = occupations[blancs] | occupations[noirs];
 }
