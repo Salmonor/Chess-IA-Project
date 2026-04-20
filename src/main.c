@@ -13,8 +13,9 @@
 int main() {
 
     printf("\n");
-
-    // Tests
+    BB bb = 0ULL;
+    set_bit(bb, e5);
+    print_bitboard(bb);
 
     printf("\n");
 
