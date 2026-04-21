@@ -22,7 +22,25 @@ BB pas_colonne_h;
 BB pas_colonne_hg;
 
 void generer_bb_pas_colonne() {
-    // à implémenter
+    pas_colonne_a=0ULL;
+    pas_colonne_ab=0ULL;
+    pas_colonne_h=0ULL;
+    pas_colonne_hg = 0ULL;
+    for (int square = a8; square!=no_sq; square++){
+        if (square%8!=0){
+            setbit(pas_colonne_a,square);
+        } 
+        if ((square%8!=0)&&(square%8!=1)){
+            setbit(pas_colonne_ab,square);
+        } 
+        if (square%8!=7){
+            setbit(pas_colonne_h,square);
+        }
+        if ((square%8!=7)&&(square%8!=6)){
+            setbit(pas_colonne_hg,square);
+        } 
+    }
+
 }
 
 void generer_attaques_pion() {
@@ -30,7 +48,7 @@ void generer_attaques_pion() {
 }
 
 void generer_attaques_cavalier() {
-    // à implémenter
+    //
 }
 
 void generer_attaques_roi() {
