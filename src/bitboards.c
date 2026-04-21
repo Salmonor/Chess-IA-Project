@@ -9,7 +9,27 @@
  ===============================================================================
 \*******************************************************************************/
 
+void print_cases_bitboard(BB bb)
+{
+    for (int i = 0; i < 8; i++)
+    {
+        printf("%d  ", 8 - i);
 
+        for (int j = 0; j < 8; j++)
+        {
+            int case_courante = i * 8 + j;
+
+            if (get_bit(bb, case_courante))
+                printf(" %d ",case_courante);
+            else
+                printf(" %d ",case_courante);
+        }
+
+        printf("\n");
+    }
+
+    printf("\n   a b c d e f g h\n");
+}
 
 void print_bitboard(BB bb)
 {
