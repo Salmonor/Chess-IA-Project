@@ -28,16 +28,16 @@ void generer_bb_pas_colonne() {
     pas_colonne_hg = 0ULL;
     for (int square = a8; square!=no_sq; square++){
         if (square%8!=0){
-            setbit(pas_colonne_a,square);
+            set_bit(pas_colonne_a,square);
         } 
         if ((square%8!=0)&&(square%8!=1)){
-            setbit(pas_colonne_ab,square);
+            set_bit(pas_colonne_ab,square);
         } 
         if (square%8!=7){
-            setbit(pas_colonne_h,square);
+            set_bit(pas_colonne_h,square);
         }
         if ((square%8!=7)&&(square%8!=6)){
-            setbit(pas_colonne_hg,square);
+            set_bit(pas_colonne_hg,square);
         } 
     }
 
@@ -75,3 +75,4 @@ BB masque_d_attaque_dynamique_dame(int square, BB bloqueurs) {
     // à implémenter
     return 0ULL;
 }
+

@@ -20,6 +20,11 @@ printf("\n");
 //Test de echiquier
     // parse_fen(position_de_depart);
     // print_echiquier();
+    generer_bb_pas_colonne();
+    print_bitboard(pas_colonne_a);
+    print_bitboard(pas_colonne_ab);
+    print_bitboard(pas_colonne_h);
+    print_bitboard(pas_colonne_hg);
     parse_fen(position_kiwipete);
     print_echiquier();
 
