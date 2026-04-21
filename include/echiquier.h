@@ -215,9 +215,19 @@ extern int piece_char[];
  ===============================================================================
 \*******************************************************************************/
 
-
+/**
+ * @brief Renvoie la pièce qui occupe la case d'entrée
+ *
+ * @param square case d'entrée 
+ */
 int presence_sq(int square);
 
+
+/**
+ * @brief Affiche l'échiquier avec les pièces.
+ *
+ * @param void 
+ */
 void print_echiquier();
 
 
