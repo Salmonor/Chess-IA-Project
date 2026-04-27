@@ -1,4 +1,6 @@
 #include "../include/masques.h"
+#include "../include/bitboards.h"
+#include "../include/echiquier.h"
 
 
 /*******************************************************************************\
@@ -22,10 +24,10 @@ BB pas_colonne_h;
 BB pas_colonne_hg;
 
 void generer_bb_pas_colonne() {
-    pas_colonne_a=0ULL;
-    pas_colonne_ab=0ULL;
-    pas_colonne_h=0ULL;
-    pas_colonne_hg = 0ULL;
+    BB pas_colonne_a=0ULL;
+    BB pas_colonne_ab=0ULL;
+    BB pas_colonne_h=0ULL;
+    BB pas_colonne_hg = 0ULL;
     for (int square = a8; square!=no_sq; square++){
         if (square%8!=0){
             set_bit(pas_colonne_a,square);

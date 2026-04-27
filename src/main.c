@@ -13,8 +13,8 @@
 int main() {
 printf("\n");
 // Test de bitboard
-    // BB bb = 0ULL;
-    // set_bit(bb, e5);
+    BB bb = 0ULL;
+    //set_bit(bb, e5);
     // print_bitboard(bb);
     
 //Test de echiquier
