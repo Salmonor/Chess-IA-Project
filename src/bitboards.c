@@ -21,15 +21,15 @@ void print_cases_bitboard(BB bb)
             int case_courante = i * 8 + j;
 
             if (get_bit(bb, case_courante))
-                printf(" %d ",case_courante);
+                printf(" %2d ",case_courante);
             else
-                printf(" %d ",case_courante);
+                printf(" %2d ",case_courante);
         }
 
         printf("\n");
     }
 
-    printf("\n   a b c d e f g h\n");
+    printf("\n     a   b   c   d   e   f   g   h  \n");
 }
 
 void print_bitboard(BB bb)
@@ -43,25 +43,36 @@ void print_bitboard(BB bb)
             int case_courante = i * 8 + j;
 
             if (get_bit(bb, case_courante))
-                printf("1 ");
+                printf(" 1 ");
             else
-                printf("0 ");
+                printf(" 0 ");
         }
 
         printf("\n");
     }
 
-    printf("\n   a b c d e f g h\n");
+    printf("\n    a  b  c  d  e  f  g  h \n");
+    printf("\n");
 }
 
 int nb_bits(BB bb) {
-    // à implémenter
-    return 0;
+    int count = 0;
+    while (bb) {
+        // bb & (bb - 1) enlève le bit le plus à droite
+        bb &= (bb - 1);
+        count++;
+    }
+    return count;
 }
 
 int ls1b_index(BB bb) {
-    // à implémenter
-    return 0;
+    if (bb == 0) {
+        return -1;
+    }
+    
+    // Methode simple : utiliser nb_bits pour compter les bits avant le LS1B
+    // bb & -bb isole le bit le plus à droite
+    return nb_bits((bb & -bb) - 1);
 }
 
 // int main()

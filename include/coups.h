@@ -44,10 +44,10 @@
 #define get_coup_square_arrivee(coup) (((coup) & 0xfc0) >> 6)
 #define get_coup_piece(coup) (((coup) & 0xf000) >> 12)
 #define get_coup_promotion(coup) (((coup) & 0xf0000) >> 16)
-#define get_coup_prise(coup) ((coup) & 0x100000)
-#define get_coup_double(coup) ((coup) & 0x200000)
-#define get_coup_enpassant(coup) ((coup) & 0x400000)
-#define get_coup_roque(coup) ((coup) & 0x800000)
+#define get_coup_prise(coup) (((coup) & 0x100000) >> 20)
+#define get_coup_double(coup) (((coup) & 0x200000) >> 21)
+#define get_coup_enpassant(coup) (((coup) & 0x400000) >> 22)
+#define get_coup_roque(coup) (((coup) & 0x800000) >> 23)
 
 
 /*******************************************************************************\
@@ -57,6 +57,13 @@
  
  ===============================================================================
 \*******************************************************************************/
+
+// Variables globales pour la sauvegarde de l'échiquier
+extern BB echiquier_cp[12];
+extern BB occupations_cp[3];
+extern int trait_cp;
+extern int enpassant_cp;
+extern int roque_cp;
 
 
 #define copie_echiquier() \
@@ -89,6 +96,11 @@ int executer_coup(int coup);
 
 #define MAX_COUPS 512
 
+/**
+ * @brief Conteneur pour stocker une liste de coups
+ * 
+ * Utilisé pour collecter les coups légaux lors de la génération
+ */
 typedef struct {
     int tab_coups[MAX_COUPS];
     int nb_coups;
@@ -110,6 +122,11 @@ void afficher_coups(coups *coups);
 \*******************************************************************************/
 
 
+/**
+ * @brief Génère tous les coups possibles pour la position actuelle et les stocke dans le conteneur fourni
+ *  Les coups coups générés peuvent être illégaux mais le "friendly fire" est évité (pas de coup qui capture une pièce alliée)
+ * @param coups_possibles pointeur vers le tableau dans lequel les coups générés seront stockés
+ */
 void generer_coups(coups *coups_possibles);
 
 

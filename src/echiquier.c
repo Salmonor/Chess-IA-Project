@@ -204,9 +204,15 @@ void parse_fen(char *fen) {
     fen++; // skip espace
 
     // 2. trait
-    trait = (*fen == 'w') ? blancs : noirs;
+    if (*fen == 'w') {
+        trait = blancs;
+    } else if (*fen == 'b') {
+        trait = noirs;
+    }
 
-    fen += 2; // skip "w " ou "b "
+    // Avancer jusqu'à l'espace après le trait
+    while (*fen && *fen != ' ') fen++;
+    fen++; // skip espace
 
     // 3. roque
     if (*fen != '-') {
@@ -219,11 +225,10 @@ void parse_fen(char *fen) {
             }
             fen++;
         }
+        fen++; // skip espace après les drapeaux de roque
     } else {
-        fen++;
+        fen += 2; // skip "- "
     }
-
-    fen++; // skip espace
 
     // 4. en passant
     if (*fen != '-') {
@@ -233,7 +238,7 @@ void parse_fen(char *fen) {
         fen += 2;
     } else {
         enpassant = no_sq;
-        fen++;
+        fen++; // skip "-"
     }
 
     // 5. occupations

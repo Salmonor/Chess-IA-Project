@@ -11,10 +11,22 @@
 
 
 int main() {
-printf("\n");
+// Déclarer la structure pour les coups possibles
+coups coups_possibles;
+
+// Fonctions de chargement
+generer_masques_d_attaque_statiques();
+
+
+printf("Test : \n");
 // Test de bitboard
     BB bb = 0ULL;
-    //set_bit(bb, e5);
+    // print_bitboard(pas_colonne_h & pas_ligne_1);
+    // print_bitboard(pas_colonne_a & pas_ligne_1);
+    // print_bitboard(pas_colonne_h & pas_ligne_8);
+    // print_bitboard(pas_colonne_a & pas_ligne_8);
+
+    // set_bit(bb, e5);
     // print_bitboard(bb);
     
 //Test de echiquier
@@ -29,5 +41,31 @@ printf("\n");
     print_echiquier();
 
 printf("\n");
+
+
+    generer_masques_d_attaque_statiques();
+parse_fen(position_testPionDiagonale);
+    print_echiquier();
+generer_coups(&coups_possibles);
+afficher_coups(&coups_possibles);
+
+
+int coup;
+for (int i = 0; i < coups_possibles.nb_coups; i++) {
+coup = coups_possibles.tab_coups[i];
+afficher_coup(coup);
+copie_echiquier();
+if (!executer_coup(coup))
+continue;
+print_echiquier();
+restauration_echiquier();
+}    
+
+    generer_masques_d_attaque_statiques();
+parse_fen(position_testPionDiagonale);
+    print_echiquier();
+generer_coups(&coups_possibles);
+afficher_coups(&coups_possibles);
+
 
 }

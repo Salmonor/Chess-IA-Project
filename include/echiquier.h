@@ -14,8 +14,10 @@ int eval();
 #define echiquier_vide "8/8/8/8/8/8/8/8 b - -"
 #define position_de_depart "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
 #define position_kiwipete "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1"
-#define position_testThomas "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1"
-
+#define position_test1 "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1"
+#define position_test2 "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1"
+#define position_testPionDiagonale "2n2rk1/PPb3p1/3pp3/5pPp/8/8/2PPPP1P/RNBQKBNR w - h6 0 1"
+#define position_testclouage "2n2rk1/PPb3p1/3pp3/5pPp/8/8/2PPPP1P/RNBQKBNR w - h6 0 1"
 /*******************************************************************************\
  ===============================================================================
  
@@ -120,6 +122,10 @@ int eval();
 
 */
 
+/** 
+* @brief Tableau de bitboards pour chaque type de pièce de l'échiquier
+* Par exemple : echiquier[0] = P (pion blanc), ... echiquier[11] = k (roi noir)
+*/ 
 extern BB echiquier[12];
 
 extern BB occupations[3];
@@ -246,6 +252,5 @@ void print_echiquier();
  */
 void parse_fen(char *fen);
 
-
-
 #endif
+

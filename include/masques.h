@@ -27,6 +27,10 @@ extern BB pas_colonne_a;
 extern BB pas_colonne_ab;
 extern BB pas_colonne_h;
 extern BB pas_colonne_hg;
+extern BB pas_ligne_1;
+extern BB pas_ligne_8;
+extern BB pas_ligne_12;
+extern BB pas_ligne_78;
 
 void generer_bb_pas_colonne();
 
