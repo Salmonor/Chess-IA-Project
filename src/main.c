@@ -32,19 +32,19 @@ printf("Test : \n");
 //Test de echiquier
     // parse_fen(position_de_depart);
     // print_echiquier();
-    generer_bb_pas_colonne();
-    print_bitboard(pas_colonne_a);
-    print_bitboard(pas_colonne_ab);
-    print_bitboard(pas_colonne_h);
-    print_bitboard(pas_colonne_hg);
-    parse_fen(position_kiwipete);
-    print_echiquier();
+//     generer_bb_pas_colonne();
+//     print_bitboard(pas_colonne_a);
+//     print_bitboard(pas_colonne_ab);
+//     print_bitboard(pas_colonne_h);
+//     print_bitboard(pas_colonne_hg);
+//     parse_fen(position_kiwipete);
+//     print_echiquier();
 
-printf("\n");
+// printf("\n");
 
 
     generer_masques_d_attaque_statiques();
-parse_fen(position_testPionDiagonale);
+parse_fen(position_de_depart);
     print_echiquier();
 generer_coups(&coups_possibles);
 afficher_coups(&coups_possibles);
@@ -62,7 +62,7 @@ restauration_echiquier();
 }    
 
     generer_masques_d_attaque_statiques();
-parse_fen(position_testPionDiagonale);
+parse_fen(position_de_depart);
     print_echiquier();
 generer_coups(&coups_possibles);
 afficher_coups(&coups_possibles);

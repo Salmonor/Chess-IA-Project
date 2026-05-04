@@ -292,7 +292,7 @@ void generer_coups(coups *coups_possibles) {
     */
     //Step 1 : On parcourt les cases où se trouvent les tours du joueur actuel
     //Step 2: Pour chaque tour, on génère les attaques dynamiques en fonction des bloqueurs
-    //Step 3: Pour chaque case attaquée, on vérifie si le coup est légal (pas de prise de pièce alliée, pas de mise en échec du roi, etc
+    //Step 3: Pour chaque case attaquée, on vérifie si le coup est légal (pas de prise de pièce alliée)
     BB tour_bb = echiquier[(couleur == 0 ? R : r)]; 
     while (tour_bb) {
         int square = ls1b_index(tour_bb);
@@ -325,7 +325,7 @@ void generer_coups(coups *coups_possibles) {
     */
     //Step 1 : On parcourt les cases où se trouvent les fous du joueur actuel
     //Step 2: Pour chaque fou, on génère les attaques dynamiques en fonction des bloqueurs
-    //Step 3: Pour chaque case attaquée, on vérifie si le coup est légal (pas de prise de pièce alliée, pas de mise en échec du roi, etc
+    //Step 3: Pour chaque case attaquée, on vérifie si le coup est légal (pas de prise de pièce alliée)
     BB fou_bb = echiquier[(couleur == 0 ? B : b)]; 
     while (fou_bb) {
         int square = ls1b_index(fou_bb);
@@ -358,7 +358,7 @@ void generer_coups(coups *coups_possibles) {
     */
     //Step 1 : On parcourt les cases où se trouve la dame du joueur actuel
     //Step 2: Pour chaque dame, on génère les attaques dynamiques en fonction des bloqueurs
-    //Step 3: Pour chaque case attaquée, on vérifie si le coup est légal (pas de prise de pièce alliée, pas de mise en échec du roi, etc
+    //Step 3: Pour chaque case attaquée, on vérifie si le coup est légal (pas de prise de pièce alliée)
     BB dame_bb = echiquier[(couleur == 0 ? Q : q)]; 
     while (dame_bb) {
         int square = ls1b_index(dame_bb);
@@ -391,7 +391,7 @@ void generer_coups(coups *coups_possibles) {
     */
     //Step 1 : On parcourt les cases où se trouvent les cavaliers du joueur actuel
     //Step 2: Pour chaque cavalier, on génère les attaques statiques
-    //Step 3: Pour chaque case attaquée, on vérifie si le coup est légal (pas de prise de pièce alliée, pas de mise en échec du roi, etc
+    //Step 3: Pour chaque case attaquée, on vérifie si le coup est légal (pas de prise de pièce alliée)
     BB cavalier_bb = echiquier[(couleur == 0 ? N : n)]; 
     while (cavalier_bb) {
         int square = ls1b_index(cavalier_bb);
@@ -516,13 +516,13 @@ void generer_coups(coups *coups_possibles) {
         pop_bit(pion_bb, square);
         
         // Masques de promotion (inversés car 0 sur la ligne de promo)
-        // Blancs : promotion sur ligne 8 (row 0, squares 0-7) -> ~pas_ligne_1
-        // Noirs : promotion sur ligne 1 (row 7, squares 56-63) -> ~pas_ligne_8
+        // Blancs : promotion sur ligne 8 -> ~pas_ligne_1
+        // Noirs : promotion sur ligne 1 -> ~pas_ligne_8
         BB masque_promo = (couleur == 0) ? ~pas_ligne_8 : ~pas_ligne_1;
         
         // =====================================Cas n°1 : Prises avec masque d'attaque=====================================
         // Dans notre convention: blancs descendent (-7,-9), noirs montent (+7,+9)
-        // Mais attaques_pions[0] contient +7,+9 (haut) et attaques_pions[1] contient -7,-9 (bas)
+        // Mais attaques_pions[0] contient -7,-9 (haut) et attaques_pions[1] contient +7,+9 (bas)
         // Donc on utilise l'index inversé
         BB attaques_pion = attaques_pions[couleur][square];
         for (int target_square = 0; target_square < 64; target_square++) {
@@ -587,17 +587,16 @@ void generer_coups(coups *coups_possibles) {
         }
         
         // =====================================Cas n°3 : Avance de deux cases=====================================
-        // Ligne de départ : rangée 1 pour blanc (square/8 == 1), rangée 6 pour noir (square/8 == 6)
-        int masque_double_coup = (couleur == 0) ? ~pas_ligne_12 : ~pas_ligne_78;
-
+        BB masque_pion_2cases[2] = { ~pas_ligne_12, ~pas_ligne_78 };
         BB bit = 1ULL << square;
-        if (target_square >= 0 && target_square < 64 && (bit & masque_double_coup)) {
+
+        if (bit & masque_pion_2cases[couleur]) {
+           
             // Recalculer la case devant pour le double
             int target_double = square + 2 * direction;
             int target_simple = square + direction;
-
-            // Vérifier que les deux cases sont vides
-            if (!get_bit(toutes_pieces, target_simple) & !get_bit(toutes_pieces, target_double)) {
+            
+            if (!get_bit(toutes_pieces, target_simple) && !get_bit(toutes_pieces, target_double)) {
                 // Enregistrer le coup de double avance
                 int coup_double = encoder_coup(square, target_double, /*piece=*/(couleur == 0 ? P : p), /*promotion=*/0,
                     /*prise=*/0, /*double=*/1, /*enpassant=*/0, /*roque=*/0);
