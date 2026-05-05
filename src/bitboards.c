@@ -72,13 +72,6 @@ int ls1b_index(BB bb) {
     
     // Methode simple : utiliser nb_bits pour compter les bits avant le LS1B
     // bb & -bb isole le bit le plus à droite
+    // pour bb= 00100; on a b' = 11011, puis -b= b'+1=11100 donc bb&-bb = 11000 puis (bb&-bb)-1= 00011
     return nb_bits((bb & -bb) - 1);
 }
-
-// int main()
-// {
-//     BB bb = 0ULL;
-//     set_bit(bb, e5);
-//     print_bitboard(bb);
-//     return 0;
-//}

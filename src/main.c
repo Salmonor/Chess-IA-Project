@@ -14,6 +14,9 @@ int main() {
 // Déclarer la structure pour les coups possibles
 coups coups_possibles;
 
+BB bba = 0b00100;
+printf("%d\n",ls1b_index(bba));
+
 // Fonctions de chargement
 generer_masques_d_attaque_statiques();
 
@@ -43,29 +46,29 @@ printf("Test : \n");
 // printf("\n");
 
 
-    generer_masques_d_attaque_statiques();
-parse_fen(position_de_depart);
-    print_echiquier();
-generer_coups(&coups_possibles);
-afficher_coups(&coups_possibles);
+//     generer_masques_d_attaque_statiques();
+// parse_fen(position_de_depart);
+//     print_echiquier();
+// generer_coups(&coups_possibles);
+// afficher_coups(&coups_possibles);
 
 
-int coup;
-for (int i = 0; i < coups_possibles.nb_coups; i++) {
-coup = coups_possibles.tab_coups[i];
-afficher_coup(coup);
-copie_echiquier();
-if (!executer_coup(coup))
-continue;
-print_echiquier();
-restauration_echiquier();
-}    
+// int coup;
+// for (int i = 0; i < coups_possibles.nb_coups; i++) {
+// coup = coups_possibles.tab_coups[i];
+// afficher_coup(coup);
+// copie_echiquier();
+// if (!executer_coup(coup))
+// continue;
+// print_echiquier();
+// restauration_echiquier();
+// }    
 
-    generer_masques_d_attaque_statiques();
-parse_fen(position_de_depart);
-    print_echiquier();
-generer_coups(&coups_possibles);
-afficher_coups(&coups_possibles);
+//     generer_masques_d_attaque_statiques();
+// parse_fen(position_de_depart);
+//     print_echiquier();
+// generer_coups(&coups_possibles);
+// afficher_coups(&coups_possibles);
 
 
 }
