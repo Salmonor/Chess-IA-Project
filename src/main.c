@@ -14,6 +14,9 @@ int main() {
 // Déclarer la structure pour les coups possibles
 coups coups_possibles;
 
+BB bba = 0b00100;
+printf("%d\n",ls1b_index(bba));
+
 // Fonctions de chargement
 generer_masques_d_attaque_statiques();
 
@@ -49,7 +52,7 @@ printf("Test : \n");
     // printf("LS1B index: %d\n", index); // Devrait afficher 4
 
 //     generer_masques_d_attaque_statiques();
-//     parse_fen(position_testclouage);
+// parse_fen(position_de_depart);
 //     print_echiquier();
 // generer_coups(&coups_possibles);
 // afficher_coups(&coups_possibles);
@@ -67,14 +70,10 @@ printf("Test : \n");
 // }    
 
 //     generer_masques_d_attaque_statiques();
-// parse_fen(position_testclouage);
+// parse_fen(position_de_depart);
 //     print_echiquier();
 // generer_coups(&coups_possibles);
 // afficher_coups(&coups_possibles);
 
-generer_masques_d_attaque_statiques();
-parse_fen(position_kiwipete);
-print_echiquier();
-exec_perft(4);
 
 }

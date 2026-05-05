@@ -255,7 +255,7 @@ void afficher_coup(int coup) {
 }
 
 void afficher_coups(coups *coups) {
-    printf("coup\tpromotion\tprise\tdouble\tenpassant\troque\n");
+    //printf("coup\tpromotion\tprise\tdouble\tenpassant\troque\n");
     for (int i = 0; i < coups->nb_coups; i++) {
         afficher_coup(coups->tab_coups[i]);
     }

@@ -38,15 +38,19 @@ void generer_bb_pas_colonne() {
     pas_ligne_78 = 0ULL;
 
     for (int square = a8; square!=no_sq; square++){
+        // masque colonne a
         if (square%8!=0){
             set_bit(pas_colonne_a,square);
         } 
+        //masque colonnes ab
         if ((square%8!=0)&&(square%8!=1)){
             set_bit(pas_colonne_ab,square);
         } 
+        //masque colonne h
         if (square%8!=7){
             set_bit(pas_colonne_h,square);
         }
+        //masque colonnes hg
         if ((square%8!=7)&&(square%8!=6)){
             set_bit(pas_colonne_hg,square);
         } 
