@@ -18,6 +18,7 @@ coups coups_possibles;
 generer_masques_d_attaque_statiques();
 
 
+
 printf("Test : \n");
 // Test de bitboard
     BB bb = 0ULL;
@@ -42,30 +43,38 @@ printf("Test : \n");
 
 // printf("\n");
 
+//Test ls1b
+    // BB test = 0b10110000;
+    // int index = ls1b_index(test);
+    // printf("LS1B index: %d\n", index); // Devrait afficher 4
 
-    generer_masques_d_attaque_statiques();
-parse_fen(position_de_depart);
-    print_echiquier();
-generer_coups(&coups_possibles);
-afficher_coups(&coups_possibles);
+//     generer_masques_d_attaque_statiques();
+//     parse_fen(position_testclouage);
+//     print_echiquier();
+// generer_coups(&coups_possibles);
+// afficher_coups(&coups_possibles);
 
 
-int coup;
-for (int i = 0; i < coups_possibles.nb_coups; i++) {
-coup = coups_possibles.tab_coups[i];
-afficher_coup(coup);
-copie_echiquier();
-if (!executer_coup(coup))
-continue;
+// int coup;
+// for (int i = 0; i < coups_possibles.nb_coups; i++) {
+// coup = coups_possibles.tab_coups[i];
+// afficher_coup(coup);
+// copie_echiquier();
+// if (!executer_coup(coup))
+// continue;
+// print_echiquier();
+// restauration_echiquier();
+// }    
+
+//     generer_masques_d_attaque_statiques();
+// parse_fen(position_testclouage);
+//     print_echiquier();
+// generer_coups(&coups_possibles);
+// afficher_coups(&coups_possibles);
+
+generer_masques_d_attaque_statiques();
+parse_fen(position_kiwipete);
 print_echiquier();
-restauration_echiquier();
-}    
-
-    generer_masques_d_attaque_statiques();
-parse_fen(position_de_depart);
-    print_echiquier();
-generer_coups(&coups_possibles);
-afficher_coups(&coups_possibles);
-
+exec_perft(4);
 
 }
