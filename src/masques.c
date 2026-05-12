@@ -85,13 +85,13 @@ void generer_attaques_pion() {
         // Attaque diagonale haute-droite (square - 9)
         // Pas en colonne h ET pas en rangée 0
         if ((bit & pas_colonne_h) && (bit & pas_ligne_8)) {
-            set_bit(attaques_pions[0][square], square - 9);
+            set_bit(attaques_pions[0][square], square - 7);
         }
         
         // Attaque diagonale haute-gauche (square - 7)
         // Pas en colonne a ET pas en rangée 0
         if ((bit & pas_colonne_a) && (bit & pas_ligne_8)) {
-            set_bit(attaques_pions[0][square], square - 7);
+            set_bit(attaques_pions[0][square], square - 9);
         }
     }
     

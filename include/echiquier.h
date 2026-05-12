@@ -18,6 +18,13 @@ int eval();
 #define position_test2 "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1"
 #define position_testPionDiagonale "2n2rk1/PPb3p1/3pp3/5pPp/8/8/2PPPP1P/RNBQKBNR w - h6 0 1"
 #define position_testclouage "2n2rk1/PPb3p1/3pp3/5pPp/8/8/2PPPP1P/RNBQKBNR w - h6 0 1"
+
+#define DebugKiwi1 "r4rk1/p1pNqpb1/bn2pnp1/3P4/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQ - 1 2"
+#define DebugKiwi2 "2kr3r/p1ppqNb1/bn2pnp1/3P4/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQ - 1 2"
+#define DebugKiwi3 "2kr3r/p1ppqpb1/bnN1pnp1/3P4/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQ - 2 2"
+#define DebugKiwi4 "r4rk1/p1ppqpb1/bn2pnN1/3P4/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQ - 1 2"
+
+
 /*******************************************************************************\
  ===============================================================================
  
@@ -168,6 +175,10 @@ extern int roque;
 // identifiant de la case prenable "en passant"
 extern int enpassant;
 
+// compteurs FEN
+extern int halfmove;
+extern int fullmove;
+
 
 /*******************************************************************************\
  ===============================================================================
@@ -251,6 +262,13 @@ void print_echiquier();
  * @param fen Chaîne décrivant la position au format FEN.
  */
 void parse_fen(char *fen);
+
+/**
+ * @brief Renvoie la position FEN de l’échiquier actuel.
+ *
+ * @param fen Chaîne de caractères où la position FEN sera stockée.
+ */
+void inverse_parse_fen(char *fen);
 
 #endif
 

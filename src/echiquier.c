@@ -24,6 +24,8 @@ int roque = petit_roque_blanc | grand_roque_blanc | petit_roque_noir | grand_roq
 
 // identifiant de la case prenable "en passant"
 int enpassant = no_sq;
+int halfmove = 0;
+int fullmove = 1;
 
 
 /*******************************************************************************\
@@ -76,13 +78,13 @@ int char_piece[] = {
 
 // pour communication avec l'interface UCI
 int piece_char[] = {
-    [P] = ' ',
-    [N] = 'n',
-    [B] = 'b',
-    [R] = 'r',
-    [Q] = 'q',
-    [K] = 'k',
-    [p] = ' ',
+    [P] = 'P',
+    [N] = 'N',
+    [B] = 'B',
+    [R] = 'R',
+    [Q] = 'Q',
+    [K] = 'K',
+    [p] = 'p',
     [n] = 'n',
     [b] = 'b',
     [r] = 'r',
@@ -178,6 +180,8 @@ void parse_fen(char *fen) {
     trait = 0;
     roque = 0;
     enpassant = no_sq;
+    halfmove = 0;
+    fullmove = 1;
 
     int square = 0;
 
@@ -241,7 +245,16 @@ void parse_fen(char *fen) {
         fen++; // skip "-"
     }
 
-    // 5. occupations
+    // skip espace avant les compteurs
+    if (*fen == ' ') fen++;
+
+    // 5. coups et demis-coups
+    if (*fen) {
+        sscanf(fen, "%d %d", &halfmove, &fullmove); //sscanf lit les deux entiers et avance le pointeur fen
+        while (*fen && *fen != ' ') fen++;
+    }
+
+    // 6. occupations
     for (int piece = P; piece <= K; piece++)
         occupations[blancs] |= echiquier[piece];
 
@@ -249,4 +262,75 @@ void parse_fen(char *fen) {
         occupations[noirs] |= echiquier[piece];
 
     occupations[mixte] = occupations[blancs] | occupations[noirs];
+}
+
+/*******************************************************************************\
+ ===============================================================================
+ 
+            Parsing inverse d'une position de l'échiquier en notation FEN
+ 
+ ===============================================================================
+\*******************************************************************************/
+
+void inverse_parse_fen(char *fen) {
+    // 1. placement des pièces
+    for (int rank = 0; rank < 8; rank++) {
+        int empty_count = 0;
+
+        for (int file = 0; file < 8; file++) {
+            int square = rank * 8 + file;
+            int piece = presence_sq(square);
+
+            if (piece != -1) {
+                if (empty_count > 0) {
+                    *fen++ = '0' + empty_count;
+                    empty_count = 0;
+                }
+
+                *fen++ = piece_char[piece];
+            } else {
+                empty_count++;
+            }
+        }
+
+        if (empty_count > 0) {
+            *fen++ = '0' + empty_count;
+        }
+
+        if (rank < 7) {
+            *fen++ = '/';
+        }
+    }
+
+    *fen++ = ' ';
+
+    // 2. trait
+    *fen++ = (trait == blancs) ? 'w' : 'b';
+    *fen++ = ' ';
+
+    // 3. droits de roque
+    if (roque & petit_roque_blanc) *fen++ = 'K';
+    if (roque & grand_roque_blanc) *fen++ = 'Q';
+    if (roque & petit_roque_noir) *fen++ = 'k';
+    if (roque & grand_roque_noir) *fen++ = 'q';
+
+    if (roque == 0) {
+        *fen++ = '-';
+    }
+
+    *fen++ = ' ';
+
+    // 4. case en passant
+    if (enpassant != no_sq) {
+        *fen++ = 'a' + (enpassant % 8);
+        *fen++ = '0' + (8 - (enpassant / 8));
+    } else {
+        *fen++ = '-';
+    }
+
+    *fen++ = ' ';
+
+    // 5. halfmove et fullmove à lire depuis les variables globales
+    fen += sprintf(fen, "%d %d", halfmove, fullmove);
+
 }

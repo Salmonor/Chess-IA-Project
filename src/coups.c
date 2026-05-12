@@ -133,10 +133,21 @@ int executer_coup(int coup) {
         if (couleur == 0) {
             // Roque blanc
             if (arrivee == g1) {
+                // Il faut check pour chaque pièce noir si son masque d'attaque intercèpte le
+                //déplacement du roi blanc dans ce cas le coup est illégal
+
+                if (case_attaquee(f1, couleur_autre) || case_attaquee(g1, couleur_autre)) {
+                restauration_echiquier();
+                return 0;}
+            
+
                 // Petit roque blanc
                 pop_bit(echiquier[R], h1);
                 set_bit(echiquier[R], f1);
             } else if (arrivee == c1) {
+                if (case_attaquee(c1, couleur_autre) || case_attaquee(d1, couleur_autre)) {
+                restauration_echiquier();
+                return 0;}
                 // Grand roque blanc
                 pop_bit(echiquier[R], a1);
                 set_bit(echiquier[R], d1);
@@ -144,10 +155,18 @@ int executer_coup(int coup) {
         } else {
             // Roque noir
             if (arrivee == g8) {
+                // Il faut check pour chaque pièce blanche si son masque d'attaque intercèpte le
+                //déplacement du roi noir dans ce cas le coup est illégal
+                if (case_attaquee(g8, couleur_autre) || case_attaquee(f8, couleur_autre)) {
+                restauration_echiquier();
+                return 0;}
                 // Petit roque noir
                 pop_bit(echiquier[r], h8);
                 set_bit(echiquier[r], f8);
             } else if (arrivee == c8) {
+                if (case_attaquee(c8, couleur_autre) || case_attaquee(d8, couleur_autre)) {
+                restauration_echiquier();
+                return 0;}
                 // Grand roque noir
                 pop_bit(echiquier[r], a8);
                 set_bit(echiquier[r], d8);
@@ -170,13 +189,24 @@ int executer_coup(int coup) {
     
     // Mettre à jour le trait
     trait = couleur_autre;
-    
+
     // Mettre à jour la case en passant
     if (est_double) {
         // Double push pion : la case en passant est entre départ et arrivée
         enpassant = (couleur == 0) ? depart - 8 : depart + 8;
     } else {
         enpassant = no_sq;
+    }
+
+    // Mettre à jour les compteurs de demi-coup et de coup complet
+    if (est_prise || idx_piece == P || idx_piece == p) {
+        halfmove = 0;
+    } else {
+        halfmove++;
+    }
+
+    if (couleur == noirs) {
+        fullmove++;
     }
     
     // Vérifier si le coup met notre propre roi en échec

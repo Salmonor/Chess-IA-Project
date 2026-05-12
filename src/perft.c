@@ -34,8 +34,7 @@ void perft(int profondeur) {
         int coup = coups_possibles.tab_coups[i];
         copie_echiquier();
         if (!executer_coup(coup)){
-            continue;
-            nb_feuilles++;;}
+            continue;}
         perft(profondeur - 1);
         restauration_echiquier();
     }
@@ -54,4 +53,40 @@ void exec_perft(int profondeur) {
     long end_time = get_time_ms();
     printf("Profondeur : %d, Nombre de feuilles : %ld, Temps écoulé : %ld ms\n",
          profondeur, nb_feuilles, end_time - start_time);
+}
+
+void test_perft_txt(int profondeur) {
+    static FILE *f = NULL;
+    static int profondeur_initiale = -1;
+
+    if (f == NULL) {
+        f = fopen("positions.txt", "w");
+        if (!f) {
+            perror("Erreur lors de l'ouverture du fichier");
+            return;
+        }
+        profondeur_initiale = profondeur;
+    }
+    if (profondeur == 0) {
+        char fen[100];
+        inverse_parse_fen(fen);
+        fprintf(f, "%s\n", fen);
+        return;
+    }
+
+    coups coups_possibles;
+    generer_coups(&coups_possibles);
+    for (int i = 0; i < coups_possibles.nb_coups; i++) {
+        int coup = coups_possibles.tab_coups[i];
+        copie_echiquier();
+        if (!executer_coup(coup)) {
+            restauration_echiquier();
+            continue;}
+        test_perft_txt(profondeur - 1);
+        restauration_echiquier();}
+    if (profondeur == profondeur_initiale) {
+        fclose(f);
+        f = NULL;
+        profondeur_initiale = -1;
+    }
 }

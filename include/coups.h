@@ -58,25 +58,19 @@
  ===============================================================================
 \*******************************************************************************/
 
-// Variables globales pour la sauvegarde de l'échiquier
-extern BB echiquier_cp[12];
-extern BB occupations_cp[3];
-extern int trait_cp;
-extern int enpassant_cp;
-extern int roque_cp;
-
-
 #define copie_echiquier() \
     BB echiquier_cp[12], occupations_cp[3];                       \
-    int trait_cp, enpassant_cp, roque_cp;                         \
+    int trait_cp, enpassant_cp, roque_cp, halfmove_cp, fullmove_cp; \
     memcpy(echiquier_cp, echiquier, 96);                          \
     memcpy(occupations_cp, occupations, 24);                      \
     trait_cp = trait, enpassant_cp = enpassant, roque_cp = roque; \
+    halfmove_cp = halfmove, fullmove_cp = fullmove;               
 
 #define restauration_echiquier() \
     memcpy(echiquier, echiquier_cp, 96);                          \
     memcpy(occupations, occupations_cp, 24);                      \
     trait = trait_cp, enpassant = enpassant_cp, roque = roque_cp; \
+    halfmove = halfmove_cp, fullmove = fullmove_cp;               
 
 int case_attaquee(int square, int couleur);
 
