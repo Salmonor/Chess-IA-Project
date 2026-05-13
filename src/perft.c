@@ -60,7 +60,7 @@ void test_perft_txt(int profondeur) {
     static int profondeur_initiale = -1;
 
     if (f == NULL) {
-        f = fopen("positions.txt", "w");
+        f = fopen("positions_2.txt", "w");
         if (!f) {
             perror("Erreur lors de l'ouverture du fichier");
             return;

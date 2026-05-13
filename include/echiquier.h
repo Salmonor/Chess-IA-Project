@@ -17,13 +17,13 @@ int eval();
 #define position_test1 "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1"
 #define position_test2 "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1"
 #define position_testPionDiagonale "2n2rk1/PPb3p1/3pp3/5pPp/8/8/2PPPP1P/RNBQKBNR w - h6 0 1"
-#define position_testclouage "2n2rk1/PPb3p1/3pp3/5pPp/8/8/2PPPP1P/RNBQKBNR w - h6 0 1"
+#define position_testKiwi "5rk1/8/8/8/8/8/PPPPPPPP/R3K2R w KQ - 0 1"
 
-#define DebugKiwi1 "r4rk1/p1pNqpb1/bn2pnp1/3P4/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQ - 1 2"
-#define DebugKiwi2 "2kr3r/p1ppqNb1/bn2pnp1/3P4/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQ - 1 2"
-#define DebugKiwi3 "2kr3r/p1ppqpb1/bnN1pnp1/3P4/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQ - 2 2"
-#define DebugKiwi4 "r4rk1/p1ppqpb1/bn2pnN1/3P4/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQ - 1 2"
-
+#define position_test_Roque_Blanc "6k1/8/8/8/8/8/8/R3K3 w Q - 0 1"
+#define DebugPosition4_Noir "r4rk1/p1pNqpb1/bn2pnp1/3P4/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQ - 1 2"
+#define DebugPosition4_Noir "r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1"
+#define DebugPosition3 "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1 "
+#define DebugPosition5 "rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8  "
 
 /*******************************************************************************\
  ===============================================================================

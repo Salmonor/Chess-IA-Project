@@ -285,7 +285,7 @@ void afficher_coup(int coup) {
 }
 
 void afficher_coups(coups *coups) {
-    //printf("coup\tpromotion\tprise\tdouble\tenpassant\troque\n");
+    printf("coup\tpromotion\tprise\tdouble\tenpassant\troque\n");
     for (int i = 0; i < coups->nb_coups; i++) {
         afficher_coup(coups->tab_coups[i]);
     }
@@ -494,7 +494,7 @@ void generer_coups(coups *coups_possibles) {
                     ajouter_coup(coups_possibles, coup_roque);
                 }
             }
-            if (square == e1 && (roque & 4)) { // Grand roque blanc encore possible
+            if (square == e1 && (roque & 2)) { // Grand roque blanc encore possible
                 // Vérifier que les cases entre le roi et la tour sont vides
                 if (!get_bit(toutes_pieces, d1) && !get_bit(toutes_pieces, c1) && !get_bit(toutes_pieces, b1)) {
                     int coup_roque = encoder_coup(e1, c1, /*piece=*/(couleur == 0 ? K : k), /*promotion=*/0,
@@ -503,7 +503,7 @@ void generer_coups(coups *coups_possibles) {
                 }
             }
         } else { // Noirs
-            if (square == e8 && (roque & 2)) { // Petit roque noir encore possible
+            if (square == e8 && (roque & 4)) { // Petit roque noir encore possible
                 // Vérifier que les cases entre le roi et la tour sont vides
                 if (!get_bit(toutes_pieces, f8) && !get_bit(toutes_pieces, g8)) {
                     int coup_roque = encoder_coup(e8, g8, /*piece=*/(couleur == 0 ? K : k), /*promotion=*/0,
