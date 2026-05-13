@@ -51,15 +51,20 @@ generer_masques_d_attaque_statiques();
 // afficher_coups(&coups_possibles);
 
 
-parse_fen(DebugPosition5);
+parse_fen(DebugPosition4_Noir);
 print_echiquier();
-exec_perft(3);
+exec_perft(5);
+
+
+parse_fen(DebugPosition4_Blanc);
+print_echiquier();
+exec_perft(5);
 
 char fen[100];  
 inverse_parse_fen(fen);
 printf("Position FEN générée : %s\n", fen); // Devrait afficher la position de départ en FEN
 
-test_perft_txt(3);
+// test_perft_txt(3);
 
 
 // //Test masque d'attaque cavalier en f7:

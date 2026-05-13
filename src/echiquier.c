@@ -24,6 +24,8 @@ int roque = petit_roque_blanc | grand_roque_blanc | petit_roque_noir | grand_roq
 
 // identifiant de la case prenable "en passant"
 int enpassant = no_sq;
+
+//Coups et demis coups
 int halfmove = 0;
 int fullmove = 1;
 

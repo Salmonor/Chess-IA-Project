@@ -136,7 +136,7 @@ int executer_coup(int coup) {
                 // Il faut check pour chaque pièce noir si son masque d'attaque intercèpte le
                 //déplacement du roi blanc dans ce cas le coup est illégal
 
-                if (case_attaquee(f1, couleur_autre) || case_attaquee(g1, couleur_autre)) {
+                if (case_attaquee(e1, couleur_autre) || case_attaquee(f1, couleur_autre) || case_attaquee(g1, couleur_autre)) {
                 restauration_echiquier();
                 return 0;}
             
@@ -145,7 +145,7 @@ int executer_coup(int coup) {
                 pop_bit(echiquier[R], h1);
                 set_bit(echiquier[R], f1);
             } else if (arrivee == c1) {
-                if (case_attaquee(c1, couleur_autre) || case_attaquee(d1, couleur_autre)) {
+                if (case_attaquee(e1, couleur_autre) || case_attaquee(c1, couleur_autre) || case_attaquee(d1, couleur_autre)) {
                 restauration_echiquier();
                 return 0;}
                 // Grand roque blanc
@@ -157,14 +157,14 @@ int executer_coup(int coup) {
             if (arrivee == g8) {
                 // Il faut check pour chaque pièce blanche si son masque d'attaque intercèpte le
                 //déplacement du roi noir dans ce cas le coup est illégal
-                if (case_attaquee(g8, couleur_autre) || case_attaquee(f8, couleur_autre)) {
+                if (case_attaquee(e8, couleur_autre) || case_attaquee(g8, couleur_autre) || case_attaquee(f8, couleur_autre)) {
                 restauration_echiquier();
                 return 0;}
                 // Petit roque noir
                 pop_bit(echiquier[r], h8);
                 set_bit(echiquier[r], f8);
             } else if (arrivee == c8) {
-                if (case_attaquee(c8, couleur_autre) || case_attaquee(d8, couleur_autre)) {
+                if (case_attaquee(e8, couleur_autre) || case_attaquee(c8, couleur_autre) || case_attaquee(d8, couleur_autre)) {
                 restauration_echiquier();
                 return 0;}
                 // Grand roque noir
