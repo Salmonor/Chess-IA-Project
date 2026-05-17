@@ -156,7 +156,8 @@ void print_echiquier() {
     if (roque & grand_roque_noir)  printf("q");
     if (roque == 0) printf("-");
     printf("\n");
-
+    // score de l'échiquier
+    printf("%-12s : %d\n", "Evaluation", eval());
     
 
     printf("\n");

@@ -94,6 +94,43 @@ const int square_mirroir[64] = {
 };
 
 int eval() {
-  // à implémenter
-  return 0;
+    int score_materiel=0;
+    int score_positionnel=0;
+    int score=0;
+    const int *score_pos[6] = {
+        score_pos_pion,
+        score_pos_cavalier,
+        score_pos_fou,
+        score_pos_tour,
+        score_pos_dame,
+        score_pos_roi
+    };
+
+    for (int piece_id = 0; piece_id < 12; piece_id++) {
+        BB bb = echiquier[piece_id];
+
+        while (bb) { // tant que le bitboard n'est pas vide
+          
+            int square = ls1b_index(bb); //indice du prochain bit non nul
+            bb &= bb - 1; // on retire le bit précédent
+
+            score_materiel += valeur_piece[piece_id]; // score_matériel
+
+            if (piece_id < 6) { // pièces blanches
+                score_positionnel += score_pos[piece_id][square];
+            } else { // pièces noires
+                int square_miroir = square_mirroir[square];
+                score_positionnel -= score_pos[piece_id - 6][square_miroir];
+            }
+        }
+    }
+    
+    //inversion du score
+    
+    score = score_materiel + score_positionnel;
+    if (trait == noirs) {
+        score = -score;
+    }
+
+    return score;
 }
