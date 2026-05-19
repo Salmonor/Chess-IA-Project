@@ -14,18 +14,19 @@ int communicate();
 
 
 int meilleur_coup = 0, tmp_meilleur_coup = 0;
-int ply = 0;
+int ply = 0; // profondeur actuelle dans l'arbre de recherche
 long long nb_noeuds_parcourus = 0;
 long long nb_noeuds_eval = 0;
 
 
-
-int negamax(int alpha, int beta, int profondeur) {
+ int negamax(int alpha, int beta, int profondeur) {
     nb_noeuds_parcourus++;
+    ply++;
 
     //cas d'initialisation sans tenir compte de pat ou mat
     if (profondeur == 0) {
         nb_noeuds_eval++;
+        ply--;
         return eval();
     }
     // initialisation des variables et génération des coups possibles
@@ -69,9 +70,8 @@ int negamax(int alpha, int beta, int profondeur) {
     //traitement pat ou mat : coup_legal est toujours à 0, aucun coup légal de trouvé
     if (!coup_legal) {
         nb_noeuds_eval++;
-        // permet de trouver quel roi regarder (noir / blanc)
+        
         int idx_roi = (trait == blancs) ? K : k;
-        // bitboard du roi concerné
         BB roi_bb = echiquier[idx_roi];
         int case_roi = -1;
 
@@ -80,18 +80,18 @@ int negamax(int alpha, int beta, int profondeur) {
             case_roi = ls1b_index(roi_bb);
             pop_bit(roi_bb, case_roi);
         }
+        ply--;
         // si le roi est attaqué par 1-trait ==> mat, sinon pat
         if (case_roi >= 0 && case_attaquee(case_roi, 1 - trait)) {
             return -VALEUR_MAT;
         }
-
         return 0;
     }
-    // si on est à la racine de l'arbre de recherche, on stocke le meilleur coup trouvé
-    if (alpha == -VALEUR_MAX && beta == VALEUR_MAX && meilleur_coup != 0) {
-        tmp_meilleur_coup = meilleur_coup;
-    }
-
+    
+    if (ply == 1 && meilleur_coup != 0) {
+            tmp_meilleur_coup = meilleur_coup;
+        }
+    ply--;
     return valeur;
 }
 
