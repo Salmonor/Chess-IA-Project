@@ -283,6 +283,26 @@ void afficher_coup(int coup) {
     // Roque
     printf("%s\n", roque ? "oui" : "non");
 }
+/*
+
+*/
+void afficher_coup_simple(int coup) {
+    int depart = get_coup_square_depart(coup);
+    int arrivee = get_coup_square_arrivee(coup);
+    int promotion = get_coup_promotion(coup);
+    int prise = get_coup_prise(coup);
+    int doub = get_coup_double(coup);
+    int enpassant = get_coup_enpassant(coup);
+    int roque = get_coup_roque(coup);
+
+    // Notation algébrique
+    char col_depart = 'a' + (depart % 8);
+    char row_depart = '8' - (depart / 8);
+    char col_arrivee = 'a' + (arrivee % 8);
+    char row_arrivee = '8' - (arrivee / 8);
+
+    printf("%c%c%c%c  ", col_depart, row_depart, col_arrivee, row_arrivee);
+}
 
 void afficher_coups(coups *coups) {
     printf("coup\tpromotion\tprise\tdouble\tenpassant\troque\n");

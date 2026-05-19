@@ -102,8 +102,25 @@ typedef struct {
 
 void ajouter_coup(coups *coups, int coup);
 
+/**
+ * @brief Affiche un coup avec détails (départ, arrivée, promotion, prise, etc.)
+ *
+ * @param coup coup à afficher de manière simple
+ */
 void afficher_coup(int coup);
 
+/**
+ * @brief Affiche un coup sans détails (juste en notation algébrique)
+ *
+ * @param coup coup à afficher de manière simple 
+ */
+void afficher_coup_simple(int coup);
+
+/**
+ * @brief Affiche une liste de coups avec leurs détails (départ, arrivée, promotion, prise, etc.)
+ *
+ * @param coups tableau de coups à afficher
+ */
 void afficher_coups(coups *coups);
 
 

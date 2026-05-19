@@ -99,16 +99,22 @@ void recherche_meilleur_coup(int profondeur) {
     tmp_meilleur_coup = 0;
     meilleur_coup = 0;
 
-    
     for (int prof = 1; prof <= profondeur; prof++) {
         nb_noeuds_parcourus = 0;
         nb_noeuds_eval = 0;
+
         long start_time = get_time_ms();
         int score = negamax(-VALEUR_MAX, VALEUR_MAX, prof);
         meilleur_coup = tmp_meilleur_coup;
         long end_time = get_time_ms();
-        printf("profondeur %d :\n score %d,\n Nombre de noeuds parcourus %lld,\n Nombre de noeuds évalués %lld,\n temps écoulé %ld ms,\n meilleur coup ", prof, score, nb_noeuds_parcourus, nb_noeuds_eval, end_time - start_time);
-        afficher_coup(meilleur_coup);
+
+        printf("Meilleur coup (profondeur %d) : ", prof);
+        afficher_coup_simple(meilleur_coup);
         printf("\n");
+
+        printf("Score : %d\n", score);
+        printf("Nombre de noeuds parcourus : %lld\n", nb_noeuds_parcourus);
+        printf("Nombre de noeuds évalués : %lld\n", nb_noeuds_eval);
+        printf("Temps de calcul : %ld ms\n\n", end_time - start_time);
     }
 }
