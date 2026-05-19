@@ -51,18 +51,18 @@ generer_masques_d_attaque_statiques();
 // afficher_coups(&coups_possibles);
 
 
-parse_fen(DebugPosition4_Noir);
-print_echiquier();
-exec_perft(5);
+//parse_fen(DebugPosition4_Noir);
+//print_echiquier();
+//exec_perft(5);
 
 
-parse_fen(DebugPosition4_Blanc);
-print_echiquier();
-exec_perft(5);
+//parse_fen(DebugPosition4_Blanc);
+//print_echiquier();
+//exec_perft(5);
 
-char fen[100];  
-inverse_parse_fen(fen);
-printf("Position FEN générée : %s\n", fen); // Devrait afficher la position de départ en FEN
+//char fen[100];  
+//inverse_parse_fen(fen);
+//printf("Position FEN générée : %s\n", fen); // Devrait afficher la position de départ en FEN
 
 // test_perft_txt(3);
 
@@ -89,4 +89,13 @@ printf("Position FEN générée : %s\n", fen); // Devrait afficher la position d
 // print_echiquier();
 // parse_fen(DebugKiwi4);
 // print_echiquier();
+
+parse_fen(position_kiwipete);
+print_echiquier();
+recherche_meilleur_coup(4);
+
+//parse_position( "position startpos");
+//print_echiquier();
+parse_position( "position startpos moves e2e4 e7e5");
+print_echiquier();
 }

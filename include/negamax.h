@@ -8,13 +8,12 @@
 #include "uci.h"
 
 
-#define UCI 0
+#define UCI 1
 
 #define VALEUR_MAX 50000
 #define VALEUR_MAT 49000
 
 int communicate();
-
 
 /***************************************\
  ========================================
