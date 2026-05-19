@@ -30,8 +30,20 @@ extern int ply;
 extern long long nb_noeuds_parcourus;
 extern long long nb_noeuds_eval;
 
+/**
+ * @brief algorithme de recherche de coup optimal pour le moteur d'échecs, basé sur l'algorithme Minimax avec élagage alpha-beta.
+ *
+ * @param alpha valeur alpha pour l'élagage
+ * @param beta valeur beta pour l'élagage
+ * @param profondeur profondeur de recherche
+ */
 int negamax(int alpha, int beta, int profondeur);
 
+/**
+ * @brief Fonction qui lance la recherche du meilleur coup à partir de la position actuelle, pour une profondeur donnée.
+ *
+ * @param profondeur profondeur de recherche max
+ */
 void recherche_meilleur_coup(int profondeur);
 
 
