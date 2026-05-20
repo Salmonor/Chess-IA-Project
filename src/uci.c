@@ -237,14 +237,14 @@ void main_uci() {
     setbuf(stdin, NULL);
     setbuf(stdout, NULL);
     char input[2000];
-    while(uci){
+    while(UCI){
         if(input_waiting()){
-            read_input();
-            
+            fgets(input, sizeof(input), stdin);
+            printf("Received input: %s\n", input); // Debug : afficher la commande reçue
             if(strlen(input)==0){
                 continue;
             }
-            if (strcmp(input, "uci") == 0) {
+            else if (strcmp(input, "uci") == 0) {
                 printf("id name %s\n", nom_moteur);
                 printf("id author %s\n", nom_auteur);
                 printf("uciok\n");

@@ -14,8 +14,6 @@ int main() {
 // Déclarer la structure pour les coups possibles
 coups coups_possibles;
 
-BB bba = 0b00100;
-printf("%d\n",ls1b_index(bba));
 
 generer_masques_d_attaque_statiques();
 //     generer_masques_d_attaque_statiques();
@@ -90,13 +88,15 @@ generer_masques_d_attaque_statiques();
 // parse_fen(DebugKiwi4);
 // print_echiquier();
 
-parse_fen(position_kiwipete);
-print_echiquier();
-recherche_meilleur_coup(4);
+// parse_fen(position_kiwipete);
+// print_echiquier();
+// recherche_meilleur_coup(4);
 
-//parse_position( "position startpos");
-//print_echiquier();
-parse_position( "position startpos moves e2e4 e7e5 f1d3");
-print_echiquier();
+// //parse_position( "position startpos");
+// //print_echiquier();
+// parse_position( "position startpos moves e2e4 e7e5 f1d3");
+// print_echiquier();
+
+main_uci();
 
 }
