@@ -240,8 +240,8 @@ void main_uci() {
     while(UCI){
         if(input_waiting()){
             fgets(input, sizeof(input), stdin);
-            printf("Received input: %s\n", input); // Debug : afficher la commande reçue
-            if(strlen(input)==0){
+            if(strcmp(input, "\n") == 0){
+                printf("entrée vide\n"); // Debug : indiquer que l'entrée est vide
                 continue;
             }
             else if (strcmp(input, "uci\n") == 0) {
@@ -261,12 +261,13 @@ void main_uci() {
             else if (strstr(input, "go") != NULL) {
                 parse_go(input);
             }
-            else if(strcmp(input,"stop")==0){
-                stopped = 1;
+            else if(strcmp(input,"stop\n")==0){
+                communicate();
             }
-            else if (strcmp(input,"quit")==0){
+            else if (strcmp(input,"quit\n")==0){
                 stopped = 1;
                 flag_quit = 1;
+                break;
             }
         }
     }
