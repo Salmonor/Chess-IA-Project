@@ -151,7 +151,6 @@ void parse_position(char *instruction) {
     if (instruction){
         // on met en place l'échiquier de départ
         parse_fen(position_de_depart);
-        printf("%s\n",instruction);
     }
     else{
         instruction = strstr(instruction, "fen");
@@ -159,21 +158,21 @@ void parse_position(char *instruction) {
             // on regarde ce qu'il y a après fen pour la position 
             instruction+=4;
             parse_fen(instruction);
-            printf("%s\n",instruction);
         }
     }
     instruction = strstr(instruction, "moves");
     if (instruction){
         instruction+=6;
-        printf("%s\n",instruction);
-        char *chaine_coup = strtok(instruction, " ");
-        printf("%s\n",chaine_coup);
+
+        char instruction_copie[256];
+        strcpy(instruction_copie, instruction);        
+        char* chaine_coup = strtok(instruction_copie, " ");
+
         while (chaine_coup !=NULL){
-            printf("%s\n",chaine_coup);
             int coup=get_coup_str(chaine_coup);
             if (coup){
                 executer_coup(coup);
-                chaine_coup = strtok(NULL, "  ");
+                chaine_coup = strtok(NULL, " ");
             }
             else{
                 printf("Coup illégal : %s\n", chaine_coup);
@@ -237,5 +236,38 @@ void parse_go(char *instruction) {
 void main_uci() {
     setbuf(stdin, NULL);
     setbuf(stdout, NULL);
-    // à implémenter
+    char input[2000];
+    while(uci){
+        if(input_waiting()){
+            read_input();
+            
+            if(strlen(input)==0){
+                continue;
+            }
+            if (strcmp(input, "uci") == 0) {
+                printf("id name %s\n", nom_moteur);
+                printf("id author %s\n", nom_auteur);
+                printf("uciok\n");
+            }
+            else if (strcmp(input, "isready") == 0) {
+                printf("readyok\n");
+            }
+            else if (strcmp(input, "ucinewgame") == 0) {
+                parse_position("position startpos");
+            }
+            else if (strstr(input, "position") != NULL) {
+                parse_position(input);
+            }
+            else if (strstr(input, "go") != NULL) {
+                parse_go(input);
+            }
+            else if(strcmp(input,"stop")==0){
+                stopped = 1;
+            }
+            else if (strcmp(input,"quit")==0){
+                stopped = 1;
+                flag_quit = 1;
+            }
+        }
+    }
 }

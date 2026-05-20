@@ -96,6 +96,7 @@ recherche_meilleur_coup(4);
 
 //parse_position( "position startpos");
 //print_echiquier();
-parse_position( "position startpos moves e2e4 e7e5");
+parse_position( "position startpos moves e2e4 e7e5 f1d3");
 print_echiquier();
+
 }

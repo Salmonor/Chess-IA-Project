@@ -9,7 +9,7 @@
 #include "negamax.h"
 
 
-#define nom_moteur "V8" 
+#define nom_moteur "GOAT" 
 #define nom_auteur "NOYON TAALBI" 
 
 #define MAX_PROFONDEUR 64
