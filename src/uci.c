@@ -244,7 +244,7 @@ void main_uci() {
             if(strlen(input)==0){
                 continue;
             }
-            else if (strcmp(input, "uci") == 0) {
+            else if (strcmp(input, "uci\n") == 0) {
                 printf("id name %s\n", nom_moteur);
                 printf("id author %s\n", nom_auteur);
                 printf("uciok\n");
