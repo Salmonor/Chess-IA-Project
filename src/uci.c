@@ -147,40 +147,85 @@ int get_coup_str(char *coup_gui) {
 //            position fen r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1
 //            position fen r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1 moves e2a6 e8g8
 void parse_position(char *instruction) {
-    instruction = strstr(instruction, "startpos");
-    if (instruction){
-        // on met en place l'échiquier de départ
+    instruction += 9; // on avance dans la chaîne pour se placer après "position "
+    if (!strncmp(instruction, "startpos", 8)){ // si on trouve startpos, on met en place la position de départ
         parse_fen(position_de_depart);
+        //on récupère les coups à jouer s'il y en a
+            char* pos = strstr(instruction, "moves");
+            if(pos!=NULL){
+                pos+=6;
+                char moves[256];
+                strcpy(moves, pos);
+                char* chaine_coup = strtok(moves, " ");
+
+                while (chaine_coup !=NULL){
+                int coup=get_coup_str(chaine_coup);
+                if (coup){
+                    executer_coup(coup);
+                    chaine_coup = strtok(NULL, " ");
+                }
+                else{
+                    printf("Coup illégal : %s\n", chaine_coup);
+                    break;
+                }
+                }
+        }
     }
     else{
         instruction = strstr(instruction, "fen");
-        if (instruction){
+        if (instruction!=NULL){
             // on regarde ce qu'il y a après fen pour la position 
             instruction+=4;
-            parse_fen(instruction);
-        }
-    }
-    instruction = strstr(instruction, "moves");
-    if (instruction){
-        instruction+=6;
+            // on veut lire la fen jusqu'à moves
+            char* pos = strstr(instruction, "moves");
+            if(pos!=NULL){
+                char fen[256];
+                strncpy(fen, instruction, pos - instruction);
+                fen[pos - instruction] = '\0'; // Terminer la chaîne fen
+                parse_fen(fen);
+                pos+=6;
+                char moves[256];
+                strcpy(moves, pos);
+                char* chaine_coup = strtok(moves, " ");
 
-        char instruction_copie[256];
-        strcpy(instruction_copie, instruction);        
-        char* chaine_coup = strtok(instruction_copie, " ");
-
-        while (chaine_coup !=NULL){
-            int coup=get_coup_str(chaine_coup);
-            if (coup){
-                executer_coup(coup);
-                chaine_coup = strtok(NULL, " ");
+                while (chaine_coup !=NULL){
+                int coup=get_coup_str(chaine_coup);
+                if (coup){
+                    executer_coup(coup);
+                    chaine_coup = strtok(NULL, " ");
+                }
+                else{
+                    printf("Coup illégal : %s\n", chaine_coup);
+                    break;
+                }
+                }
             }
             else{
-                printf("Coup illégal : %s\n", chaine_coup);
-                break;
+            parse_fen(instruction);
             }
-            }
+
+            if(pos!=NULL){
+                pos+=6;
+                char moves[256];
+                strcpy(moves, pos);
+                char* chaine_coup = strtok(moves, " ");
+
+                while (chaine_coup !=NULL){
+                int coup=get_coup_str(chaine_coup);
+                if (coup){
+                    executer_coup(coup);
+                    chaine_coup = strtok(NULL, " ");
+                }
+                else{
+                    printf("Coup illégal : %s\n", chaine_coup);
+                    break;
+                }
+                }
         }
     }
+}
+print_echiquier();
+}
 
 // parse et exécute la commande UCI de recherche de meilleur coup : "go"
 // exemples : go depth 6
