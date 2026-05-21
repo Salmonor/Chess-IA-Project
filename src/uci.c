@@ -229,7 +229,7 @@ void parse_go(char *instruction) {
         printf("info score cp %d depth %d nodes %lld time %d\n", score, profondeur_actuelle, nb_noeuds_parcourus, get_time_ms() - starttime);
     }
     printf("bestmove ");
-    afficher_coup(meilleur_coup);
+    afficher_coup_simple(meilleur_coup);
 }
 
 // boucle principale d'interface UCI

@@ -12,7 +12,7 @@
 #define nom_moteur "GOAT" 
 #define nom_auteur "NOYON TAALBI" 
 
-#define MAX_PROFONDEUR 64
+#define MAX_PROFONDEUR 20
 
 
 /****************************************************************\
