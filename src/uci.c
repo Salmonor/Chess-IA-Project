@@ -120,22 +120,24 @@ int get_coup_str(char *coup_gui) {
     int square_arrivee = (coup_gui[2] - 'a') + 8 * (8 - (coup_gui[3] - '0'));
     int promotion = 0;
     if (coup_gui[4] == 'q' || coup_gui[4] == 'r' || coup_gui[4] == 'b' || coup_gui[4] == 'n') {
-        promotion = trait == noirs ? char_piece[(int)coup_gui[4]] : char_piece[(int)coup_gui[4]] - 6; 
-    }
+        promotion = char_piece[(int)coup_gui[4]]-6;
+    } // modifié car bug sur le test 
+    if (coup_gui[4] == 'Q' || coup_gui[4] == 'R' || coup_gui[4] == 'B' || coup_gui[4] == 'N') {
+        promotion = char_piece[(int)coup_gui[4]]; 
+    } 
     coups coups_possibles[1];
     generer_coups(coups_possibles);
     int coup;
     for (int i = 0; i < coups_possibles->nb_coups; i++) {
         coup = coups_possibles->tab_coups[i];
-        if (get_coup_square_depart(coup) == square_depart &&
-            get_coup_square_arrivee(coup) == square_arrivee &&
-            get_coup_promotion(coup) == promotion) {
+        if ((get_coup_square_depart(coup) == square_depart) &&
+            (get_coup_square_arrivee(coup) == square_arrivee)
+            && (get_coup_promotion(coup) == promotion)) {
             copie_echiquier();
             if (executer_coup(coup)) {
                 restauration_echiquier();
                 return coup;
-            } else
-                return 0;
+            } 
         }
     }
     return 0;

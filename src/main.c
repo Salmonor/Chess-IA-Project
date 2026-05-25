@@ -113,16 +113,19 @@ restauration_echiquier();
 
 
 
-// //parse_position( "position startpos");
-// //print_echiquier();
+// parse_position( "position startpos");
+// print_echiquier();
 // parse_position( "position startpos moves e2e4 e7e5 f1d3");
 // print_echiquier();
-//parse_position( "position fen r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1 moves e2a6 e8g8");
+// parse_position( "position fen r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1 moves e2a6 e8g8");
 // print_echiquier();
+//parse_position( "position fen 8/1pk1b1RP/p1p5/2PP4/8/8/P3rpp1/1KR5 b - - 0 47");
+//parse_position( "position fen 8/1pk1b1RP/p1p5/2PP4/8/8/pppppppp/1KR5 b - - 0 47   moves a2a1q");
 
 
-
-
+//printf("%d\n", get_coup_str("g7g8P"));
+//printf("%d\n", get_coup_str("h7h8Q"));
+//print_echiquier();
 
 main_uci();
 
