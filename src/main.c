@@ -11,91 +11,119 @@
 
 
 int main() {
-// Déclarer la structure pour les coups possibles
-coups coups_possibles;
+
+
 
 
 generer_masques_d_attaque_statiques();
-//     generer_masques_d_attaque_statiques();
-// parse_fen(position_testKiwi);
-//     print_echiquier();
-// generer_coups(&coups_possibles);
-// afficher_coups(&coups_possibles);
+parse_fen(position_de_depart);
+/*******************************************************\
+ ========================================================
+ 
+            Tests de masques d'attaque
+ 
+ ========================================================
+\******************************************************/
+//parse_fen(position_kiwipete);
+
+//generer_masques_d_attaque_statiques();
+//print_bitboard(attaques_cavaliers[e4]);
+
+//BB bloqueurs = 0ULL;
+//set_bit(bloqueurs, g6);
+//set_bit(bloqueurs, c6);
+//set_bit(bloqueurs, c2);
+//set_bit(bloqueurs, f3);
+//print_bitboard(masque_d_attaque_dynamique_fou(e4, bloqueurs));
+
+/*******************************************************\
+ ========================================================
+ 
+            Tests de génération de coups et d'exécution de coups
+ 
+ ========================================================
+\******************************************************/
+
+/* generer_masques_d_attaque_statiques();
+parse_fen(position_de_depart);
+coups *coups_possibles = (coups*)(malloc(sizeof(coups)));
+generer_coups(coups_possibles);
+afficher_coups(coups_possibles);
+int coup;
+for (int i = 0; i < coups_possibles->nb_coups; i++) {
+coup = coups_possibles->tab_coups[i];
+afficher_coup(coup);
+copie_echiquier();
+if (!executer_coup(coup)){
+	continue;
+}
+print_echiquier();
+restauration_echiquier();
+}    */
 
 
-// int coup;
-// for (int i = 0; i < coups_possibles.nb_coups; i++) {
-// coup = coups_possibles.tab_coups[i];
-// afficher_coup(coup);
-// copie_echiquier();
-// // if (!executer_coup(coup))
-// // continue;
-// print_echiquier();
-// restauration_echiquier();
-// }    
 
-//     generer_masques_d_attaque_statiques();
-// parse_fen(position_testKiwi);
-//     print_echiquier();
-// generer_coups(&coups_possibles);
-// afficher_coups(&coups_possibles);
+/*******************************************************\
+ ========================================================
+ 
+            Tests de perft
+ 
+ ========================================================
+\******************************************************/
 
-// printf("Test Roque Blanc\n:");
+//parse_fen(position_de_depart);
+//print_echiquier();
+//exec_perft(2);
 
-//     generer_masques_d_attaque_statiques();
-// parse_fen(position_test_Roque_Blanc);
-//     print_echiquier();
-// generer_coups(&coups_possibles);
-// afficher_coups(&coups_possibles);
-
+//generer_masques_d_attaque_statiques();
+//parse_fen(position_kiwipete);
+//print_echiquier();
+//exec_perft(4);
 
 //parse_fen(DebugPosition4_Noir);
 //print_echiquier();
 //exec_perft(5);
 
+/*******************************************************\
+ ========================================================
+ 
+            Tests d'eval negamax et recherche de meilleur coup
+ 
+ ========================================================
+\******************************************************/
 
-//parse_fen(DebugPosition4_Blanc);
+//parse_fen(position_de_depart);
 //print_echiquier();
-//exec_perft(5);
 
-//char fen[100];  
-//inverse_parse_fen(fen);
-//printf("Position FEN générée : %s\n", fen); // Devrait afficher la position de départ en FEN
+//parse_fen(position_kiwipete);
+//print_echiquier();
 
-// test_perft_txt(3);
+//generer_masques_d_attaque_statiques();
+//parse_fen(position_kiwipete);
+//print_echiquier();
+//recherche_meilleur_coup(4);
+
+/*******************************************************\
+ ========================================================
+ 
+            Tests de parse_position et main_uci
+ 
+ ========================================================
+\*******************************************************/
 
 
-// //Test masque d'attaque cavalier en f7:
-// set_bit(echiquier[N], f7);
-// print_bitboard(echiquier[N]);
-// print_bitboard(attaques_cavaliers[f7]);
-// print_bitboard(attaques_cavaliers[f6]);
-
-
-// printf("Position Kiwi");
-// parse_fen(position_kiwipete);
-// print_echiquier();
-
-// printf("Position Kiwi1");
-// parse_fen(DebugKiwi1);
-// print_echiquier();
-
-// printf("Position Kiwi2");
-// parse_fen(DebugKiwi2);
-// print_echiquier();
-// parse_fen(DebugKiwi3);
-// print_echiquier();
-// parse_fen(DebugKiwi4);
-// print_echiquier();
-
-// parse_fen(position_kiwipete);
-// print_echiquier();
-// recherche_meilleur_coup(4);
 
 // //parse_position( "position startpos");
 // //print_echiquier();
 // parse_position( "position startpos moves e2e4 e7e5 f1d3");
 // print_echiquier();
+//parse_position( "position fen r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1 moves e2a6 e8g8");
+// print_echiquier();
+
+
+
+
+
 main_uci();
 
 }
