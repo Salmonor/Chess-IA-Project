@@ -3,3 +3,8 @@ obj/linux/*
 obj/windows/*
 ches/linux/*
 ches/windows/*
+# Fichiers parasites Windows / WSL
+*:Zone.Identifier
+
+# Sorties de debug générées par perft
+positions*.txt
